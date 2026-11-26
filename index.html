@@ -4,141 +4,259 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="arcwright42 的个人博客">
-  <title>博客 · arcwright42</title>
+  <meta name="description" content="arcwright42 关于 AI 基础设施、智能体系统与模型压缩的技术笔记。">
+  <title>Engineering Notes · arcwright42</title>
   <style>
     :root {
-      --ink: #161616;
-      --muted: #626262;
-      --line: #dedede;
+      --ink: #171717;
+      --muted: #555952;
+      --line: #d9dcd6;
+      --outline: #c7ccc3;
+      --paper: #f7f8f6;
+      --card: #f0f2ee;
+      --accent: #838c7d;
+      --mono: ui-monospace, "SF Mono", Consolas, monospace;
       font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
       color: var(--ink);
-      background: #fff;
-      line-height: 1.65;
+      background: var(--paper);
     }
 
     * { box-sizing: border-box; }
-    body {
-      width: min(100% - 3rem, 47rem);
-      min-height: 100vh;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-    }
-
+    html { scroll-padding-top: 1.5rem; }
+    body { margin: 0; padding: clamp(.75rem, 2vw, 1.5rem); }
     a { color: inherit; text-underline-offset: .25em; }
-    a:hover { text-decoration: underline; }
-    a:focus-visible { outline: 2px solid currentColor; outline-offset: .3rem; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: .25rem; }
+    button { font: inherit; color: inherit; }
+    h1, h2, h3, p { margin: 0; }
+
+    .page {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 0 clamp(1.2rem, 5.8vw, 4.25rem);
+    }
 
     header, footer {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: .5rem 1.25rem;
-      padding: 1.15rem 0;
-      font-size: .875rem;
-    }
-
-    header { border-bottom: 1px solid var(--line); }
-    header a { text-decoration: none; }
-    .identity {
-      font: 600 .875rem/1.65 ui-monospace, "SF Mono", Consolas, monospace;
-    }
-    nav { display: flex; gap: 1.25rem; }
-
-    main { flex: 1; padding: clamp(3rem, 8vw, 5rem) 0 4rem; }
-    h1, h2, p { margin: 0; }
-    h1 {
-      font-size: clamp(2.75rem, 8vw, 4.25rem);
-      line-height: 1.06;
-      letter-spacing: -.045em;
-    }
-    .intro p { margin-top: .85rem; color: var(--muted); }
-    section {
-      margin-top: clamp(2.75rem, 7vw, 4.25rem);
-      scroll-margin-top: 1rem;
-    }
-
-    h2 { margin-bottom: .65rem; color: var(--muted); font-size: .9rem; }
-    details { border-top: 1px solid var(--line); }
-    details:last-child { border-bottom: 1px solid var(--line); }
-    summary {
-      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      padding: 1.1rem 0;
-      cursor: pointer;
-      list-style: none;
-      font-size: clamp(1.2rem, 3vw, 1.45rem);
-      font-weight: 600;
+      gap: .75rem 1.25rem;
+      font: .8rem/1.5 var(--mono);
     }
-    summary::-webkit-details-marker { display: none; }
-    summary:focus-visible { outline: 2px solid currentColor; outline-offset: .25rem; }
-    summary:hover .topic-name { text-decoration: underline; text-underline-offset: .22em; }
-    .toggle {
-      position: relative;
-      flex: 0 0 1rem;
-      height: 1rem;
+
+    header { min-height: 4.5rem; border-bottom: 1px solid var(--line); }
+    header a, header button { text-decoration: none; }
+    header a:hover, header button:hover { text-decoration: underline; }
+    .identity { display: inline-flex; align-items: center; gap: .65rem; font-weight: 700; }
+    .identity::before { width: .55rem; height: .55rem; border-radius: 50%; background: currentColor; content: ""; }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem clamp(.8rem, 3vw, 2rem); }
+    .plain-button { padding: 0; border: 0; background: none; cursor: pointer; text-underline-offset: .25em; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(6rem, 17vw, 12.5rem);
+      align-items: start;
+      gap: 1.5rem;
+      padding: clamp(2rem, 4.8vw, 3.4rem) 0 clamp(1.6rem, 3.4vw, 2.5rem);
+      border-bottom: 2px solid #969c93;
+    }
+
+    .label {
       color: var(--muted);
+      font: .72rem/1.5 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .13em;
     }
-    .toggle::before, .toggle::after {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: .75rem;
-      height: 1px;
-      background: currentColor;
-      content: "";
-      transform: translate(-50%, -50%);
+
+    h1 {
+      margin-top: .65rem;
+      font-size: clamp(2.85rem, 8vw, 5.6rem);
+      font-weight: 780;
+      line-height: .94;
+      letter-spacing: -.075em;
     }
-    .toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
-    details[open] .toggle::after { display: none; }
-    .empty { padding-bottom: 1.1rem; color: var(--muted); }
 
-    footer { border-top: 1px solid var(--line); color: var(--muted); }
+    .period { color: var(--accent); }
+    .hero-copy { margin-top: .95rem; color: var(--muted); line-height: 1.6; font-size: .98rem; }
 
-    @media (max-width: 30rem) {
-      body { width: calc(100% - 2rem); }
-      nav { gap: .85rem; }
+    .diagram {
+      position: relative;
+      aspect-ratio: 1;
+      width: 90%;
+      margin: -.45rem auto 0;
+      color: #a6aea1;
+    }
+
+    .square, .orbit, .axis, .edge, .point { position: absolute; }
+    .square { width: 72%; height: 72%; border: 1px solid currentColor; }
+    .square-front { top: 18%; left: 6%; }
+    .square-back { top: 7%; left: 17%; }
+    .edge { width: 15.56%; border-top: 1px solid currentColor; transform: rotate(-45deg); transform-origin: left; }
+    .edge-top-left { top: 18%; left: 6%; }
+    .edge-top-right { top: 18%; left: 78%; }
+    .edge-bottom-left { top: 90%; left: 6%; }
+    .edge-bottom-right { top: 90%; left: 78%; }
+    .axis-horizontal { top: 48%; left: 6%; width: 83%; border-top: 1px dashed currentColor; }
+    .axis-vertical { top: 7%; left: 53%; height: 83%; border-left: 1px dashed currentColor; }
+    .orbit { width: 32%; height: 32%; border: 1px solid currentColor; border-radius: 50%; }
+    .orbit-front { top: 42%; left: 26%; }
+    .orbit-back { top: 31%; left: 37%; }
+    .point { top: 57%; left: 40%; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .ray { top: 65%; left: 21%; width: 66%; border-top: 1px dashed currentColor; }
+
+    .section-bar { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+    .topics { padding-top: .9rem; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(.65rem, 2vw, 1.3rem);
+      margin-top: .75rem;
+    }
+
+    .card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: stretch;
+      padding: clamp(.85rem, 1.8vw, 1.25rem);
+      border: 1px solid var(--line);
+      border-radius: .3rem;
+      background: var(--card);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .card:hover, .card[aria-pressed="true"] { background: #e7eae4; border-color: #9fa69b; }
+    .card-title { display: block; margin-bottom: .25rem; font-size: clamp(1rem, 2.15vw, 1.4rem); font-weight: 750; letter-spacing: -.035em; line-height: 1.25; }
+    .description { display: block; margin-bottom: .75rem; color: var(--muted); font-size: .85rem; line-height: 1.55; }
+    .keywords { display: block; margin-top: auto; padding-top: .65rem; border-top: 1px solid var(--line); color: var(--muted); font: .72rem/1.5 var(--mono); }
+
+    .writing { margin-top: clamp(1.5rem, 3.5vw, 2.6rem); }
+    .writing .section-bar { padding: .4rem 0 .65rem; border-bottom: 1px solid var(--line); }
+    .writing h2 { font-size: 1.35rem; letter-spacing: -.025em; }
+    .filters { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: flex-end; gap: .4rem 1rem; }
+    .reset { color: var(--muted); font-size: .8rem; text-decoration: underline; }
+    .empty {
+      margin-top: .75rem;
+      padding: 1rem;
+      border: 1px dashed var(--outline);
+      border-radius: .25rem;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    footer { margin-top: clamp(1.45rem, 3.2vw, 2.25rem); padding: .8rem 0; border-top: 1px solid var(--line); color: var(--muted); }
+    dialog { width: min(27rem, calc(100% - 2rem)); padding: 1.5rem; border: 1px solid var(--outline); border-radius: .5rem; background: var(--paper); color: var(--ink); }
+    dialog::backdrop { background: #17171755; }
+    dialog p { margin-top: .75rem; color: var(--muted); line-height: 1.65; }
+    dialog form { margin-top: 1rem; }
+    .close { padding: .4rem .7rem; border: 1px solid var(--outline); background: var(--card); cursor: pointer; }
+
+    @media (max-width: 38rem) {
+      .cards { grid-template-columns: 1fr; }
+      .card { padding: .9rem 1rem; }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .diagram { display: none; }
     }
   </style>
 </head>
-<body>
-  <header>
-    <a class="identity" href="./">arcwright42</a>
-    <nav aria-label="主导航">
-      <a href="#posts">目录</a>
-      <a href="https://github.com/arcwright42">GitHub</a>
-    </nav>
-  </header>
+<body id="top">
+  <div class="page">
+    <header>
+      <a class="identity" href="#top">arcwright42</a>
+      <nav aria-label="主导航" lang="en">
+        <a href="#index">Index</a>
+        <button class="plain-button" id="about-button" type="button">About</button>
+        <a href="https://github.com/arcwright42">GitHub</a>
+      </nav>
+    </header>
 
-  <main>
-    <div class="intro">
-      <h1>博客</h1>
-      <p>arcwright42 的个人博客</p>
-    </div>
+    <main>
+      <section class="hero" aria-labelledby="site-title">
+        <div>
+          <p class="label" lang="en">Personal Blog / 2026</p>
+          <h1 id="site-title" lang="en">Engineering<br>Notes<span class="period">.</span></h1>
+          <p class="hero-copy">关于 AI 基础设施、智能体系统与模型压缩的技术笔记。</p>
+        </div>
+        <div class="diagram" aria-hidden="true">
+          <span class="square square-back"></span><span class="square square-front"></span>
+          <span class="edge edge-top-left"></span><span class="edge edge-top-right"></span>
+          <span class="edge edge-bottom-left"></span><span class="edge edge-bottom-right"></span>
+          <span class="axis axis-horizontal"></span><span class="axis axis-vertical"></span>
+          <span class="edge ray"></span><span class="orbit orbit-back"></span><span class="orbit orbit-front"></span>
+          <span class="point"></span>
+        </div>
+      </section>
 
-    <section id="posts" aria-labelledby="posts-title">
-      <h2 id="posts-title">目录</h2>
-      <details id="ai-infra">
-        <summary><span class="topic-name" lang="en">AI Infra</span><span class="toggle" aria-hidden="true"></span></summary>
-        <p class="empty">暂无文章。</p>
-      </details>
-      <details id="agent-infra">
-        <summary><span class="topic-name" lang="en">Agent Infra</span><span class="toggle" aria-hidden="true"></span></summary>
-        <p class="empty">暂无文章。</p>
-      </details>
-      <details id="model-compression">
-        <summary><span class="topic-name" lang="en">Model Compression</span><span class="toggle" aria-hidden="true"></span></summary>
-        <p class="empty">暂无文章。</p>
-      </details>
-    </section>
-  </main>
+      <section class="topics" id="index" aria-labelledby="topics-title">
+        <div class="section-bar">
+          <h2 class="label" id="topics-title" lang="en">Explore</h2>
+          <span class="label" lang="en">3 topics</span>
+        </div>
+        <div class="cards">
+          <button class="card" type="button" data-topic="AI Infra" aria-pressed="false" aria-controls="writing">
+            <span class="card-title" lang="en">AI Infra</span>
+            <span class="description">推理系统与计算基础设施</span>
+            <span class="keywords" lang="en">Inference / Systems</span>
+          </button>
+          <button class="card" type="button" data-topic="Agent Infra" aria-pressed="false" aria-controls="writing">
+            <span class="card-title" lang="en">Agent Infra</span>
+            <span class="description">智能体架构与运行时</span>
+            <span class="keywords" lang="en">Runtime / Orchestration</span>
+          </button>
+          <button class="card" type="button" data-topic="Model Compression" aria-pressed="false" aria-controls="writing">
+            <span class="card-title" lang="en">Model Compression</span>
+            <span class="description">模型效率与压缩技术</span>
+            <span class="keywords" lang="en">Quantization / Distillation</span>
+          </button>
+        </div>
+      </section>
 
-  <footer>
-    <span>© 2026 arcwright42</span>
-  </footer>
+      <section class="writing" id="writing" aria-labelledby="writing-title">
+        <div class="section-bar">
+          <h2 id="writing-title" tabindex="-1">最新文章</h2>
+          <div class="filters">
+            <button class="plain-button reset" type="button" id="clear-topic" hidden>查看全部</button>
+            <span class="label" lang="en">0 posts</span>
+          </div>
+        </div>
+        <p class="empty">暂无文章，持续探索中。</p>
+      </section>
+    </main>
+
+    <footer><span>© 2026 arcwright42</span></footer>
+  </div>
+
+  <dialog id="about" aria-labelledby="about-title">
+    <h2 id="about-title">关于</h2>
+    <p>这里是 arcwright42 的技术笔记，关注 AI 基础设施、智能体系统与模型压缩。</p>
+    <form method="dialog"><button class="close">关闭</button></form>
+  </dialog>
+
+  <script>
+    const topics = document.querySelectorAll('[data-topic]');
+    const writingTitle = document.querySelector('#writing-title');
+    const clearTopic = document.querySelector('#clear-topic');
+
+    function selectTopic(selected) {
+      for (const topic of topics) {
+        topic.setAttribute('aria-pressed', String(topic === selected));
+      }
+      writingTitle.textContent = selected ? selected.dataset.topic : '最新文章';
+      writingTitle.lang = selected ? 'en' : 'zh-CN';
+      clearTopic.hidden = !selected;
+      writingTitle.focus();
+    }
+
+    for (const topic of topics) {
+      topic.addEventListener('click', () => selectTopic(topic));
+    }
+    clearTopic.addEventListener('click', () => selectTopic(null));
+    document.querySelector('#about-button').addEventListener('click', () => {
+      document.querySelector('#about').showModal();
+    });
+  </script>
 </body>
 </html>
