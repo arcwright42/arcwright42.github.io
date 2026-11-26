@@ -58,11 +58,35 @@
     .intro p { margin-top: 1.15rem; color: var(--muted); }
     section { margin-top: clamp(3.5rem, 9vw, 5rem); }
     h2 { font-size: 1.2rem; line-height: 1.4; }
-    .empty {
-      margin-top: .9rem;
-      padding: 1.15rem 1.25rem;
+    .directory {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .6rem;
+      margin: .9rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .directory a {
+      display: block;
+      height: 100%;
+      padding: .85rem 1rem;
       border: 1px solid var(--line);
       background: var(--surface);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .directory a:hover { text-decoration: underline; }
+    .topic {
+      margin-top: 2.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 1rem;
+    }
+
+    .empty {
+      margin-top: .5rem;
       color: var(--muted);
     }
 
@@ -71,6 +95,7 @@
     @media (max-width: 30rem) {
       body { width: calc(100% - 2rem); }
       nav { gap: .85rem; }
+      .directory { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -78,7 +103,7 @@
   <header>
     <a class="identity" href="./">arcwright42</a>
     <nav aria-label="主导航">
-      <a href="#posts">文章</a>
+      <a href="#posts">目录</a>
       <a href="https://github.com/arcwright42">GitHub</a>
     </nav>
   </header>
@@ -90,7 +115,26 @@
     </div>
 
     <section id="posts" aria-labelledby="posts-title">
-      <h2 id="posts-title">文章</h2>
+      <h2 id="posts-title">目录</h2>
+      <ul class="directory">
+        <li><a href="#ai-infra" lang="en">AI Infra</a></li>
+        <li><a href="#agent-infra" lang="en">Agent Infra</a></li>
+        <li><a href="#model-compression" lang="en">Model Compression</a></li>
+      </ul>
+    </section>
+
+    <section class="topic" id="ai-infra" aria-labelledby="ai-infra-title">
+      <h2 id="ai-infra-title" lang="en">AI Infra</h2>
+      <p class="empty">暂无文章。</p>
+    </section>
+
+    <section class="topic" id="agent-infra" aria-labelledby="agent-infra-title">
+      <h2 id="agent-infra-title" lang="en">Agent Infra</h2>
+      <p class="empty">暂无文章。</p>
+    </section>
+
+    <section class="topic" id="model-compression" aria-labelledby="model-compression-title">
+      <h2 id="model-compression-title" lang="en">Model Compression</h2>
       <p class="empty">暂无文章。</p>
     </section>
   </main>
